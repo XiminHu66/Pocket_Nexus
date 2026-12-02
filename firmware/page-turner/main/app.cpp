@@ -183,10 +183,15 @@ void show(page_ble_status_t status, uint32_t now)
         case BLE_PAIRING: title = "PAIRING"; line = PAGE_BLE_NAME; break;
         case BLE_RECONNECTING: title = "RECONNECTING"; line = "Open host Bluetooth"; break;
         case BLE_SECURING: title = "CONNECTING"; line = "Securing Bluetooth"; break;
-        case BLE_CONNECTED:
-            title = needs_phone_pointer(status) ? "NO POINTER" : (low_battery ? "LOW BATTERY" : "CONNECTED");
-            line = needs_phone_pointer(status) ? "Enable AssistiveTouch" : "A: Next   B: Back";
+        case BLE_CONNECTED: {
+            const bool pointer_missing = needs_phone_pointer(status);
+            title = pointer_missing ? "NO POINTER" : (low_battery ? "LOW BATTERY" : "CONNECTED");
+            line = (status.settings & PAGE_SETTINGS_INVERT) ? "A: Next   B: Back" : "A: Back   B: Next";
+            if (pointer_missing) {
+                line = "Enable AssistiveTouch";
+            }
             break;
+        }
         case BLE_IDLE: title = "DISCONNECTED";
             line = status.selected < PAGE_HOST_COUNT ? "Tap A or B to retry" : "Add via device menu"; break;
         case BLE_SWITCHING: title = "SWITCHING"; break;
@@ -335,7 +340,8 @@ void open_devices(const page_ble_status_t &status, uint32_t now)
 
 void handle_menu_button(page_action_t action, const page_ble_status_t &status, uint32_t now)
 {
-    bool front = action == PAGE_NEXT;
+    // Menus follow the physical buttons, independent of the host's direction setting.
+    const bool front = action == PAGE_PREV;
     menu_until = now + mode_menu_ms;
     switch (menu) {
     case Menu::Devices:
@@ -614,7 +620,7 @@ extern "C" void app_main()
                         redraw = true;
                     }
                 } else if (press_status.state == BLE_RETRY_OR_BACK && status.state == BLE_RETRY_OR_BACK) {
-                    if (action == PAGE_PREV) {
+                    if (action == PAGE_NEXT) {
                         page_ble_select(status.previous);
                     } else {
                         page_ble_retry();
