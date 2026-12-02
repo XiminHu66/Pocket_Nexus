@@ -10,7 +10,9 @@
 
 同时按住正面 **A** 和侧面 **B** 约 1 秒后松开。iPhone 设备直接循环切换三种模式，约 2 秒后松开可打开完整模式菜单。其他设备按住约 1 秒后松开进入模式菜单。**A** 在菜单中循环选择，**B** 确认。MANGA、VIDEO 和 IPHONE 打开后可选择不同输入方式，同样用 A 和 B 操作。再按一次双键组合可以退出，15 秒无操作也会退出。确认后立即生效，重启会记住上次选择。
 
-| 模式 | 正面 A | 侧面 B | 使用方式 |
+默认用 **侧面 B** 前进或向下滚动，用 **正面 A** 返回或向上滚动。
+
+| 模式 | 侧面 B（前进） | 正面 A（返回） | 使用方式 |
 | --- | --- | --- | --- |
 | BOOX | 音量减 | 音量加 | 在 Leaf 5C 的 Legado 或其他阅读 App 中打开音量键翻页 |
 | PPT | Page Down | Page Up | 在电脑上先进入 PowerPoint 放映，再用两键切页 |
@@ -22,7 +24,7 @@
 | IPHONE → Reading scroll | 向下阅读 | 向上返回 | iPhone 竖屏的 X（Twitter）和长条漫画 |
 | IPHONE → Horizontal swipe | 手指向左划 | 手指向右划 | iPhone 竖屏的横向分页漫画 |
 
-普通视频播放器可能把上下方向键用作音量。请在短视频流里测试。若分页漫画从右往左读，可通过 USB 串口设 `invert on`，再试两个方向。此设置会反转当前设备的 A/B 映射。
+普通视频播放器可能把上下方向键用作音量。请在短视频流里测试。若分页漫画从右往左读，可通过 USB 串口设 `invert on`，再试两个方向。此设置会反转当前设备的 A/B 映射。升级会保留这项设置，`invert off` 恢复新版默认键位。
 
 首次安装和 v0.1 从未保存键位的设备默认进入 **PPT**。v0.1 已保存过的 Volume、Page、Arrow 键位分别延续为 BOOX、PPT、MANGA。日常短按在松手时发送一次，长按单键也只发一次。设备通过蓝牙发送按键，USB-C 用于供电和刷机。
 
@@ -55,7 +57,7 @@
 | `mode video-pc` / `mode video-phone` | 短视频方向键或蓝牙滚轮 |
 | `mode iphone-vertical` / `mode iphone-horizontal` | iPhone Shorts 或横向滑动 |
 | `mode iphone-scroll` | iPhone 短距离阅读滚动 |
-| `invert on` / `invert off` | 反转或还原前后方向 |
+| `invert on` / `invert off` | 反转按键方向 / 恢复默认（侧键前进、正面返回） |
 
 屏幕在状态变化或操作菜单时亮起，普通状态 10 秒后熄屏。BLE 在熄屏后可继续使用。
 
@@ -65,7 +67,7 @@
 
 ```sh
 idf.py build
-idf.py merge-bin -o sticks3-page-turner-0.3.3.bin
+idf.py merge-bin -o sticks3-page-turner-0.3.4.bin
 cc -std=c11 -Wall -Wextra -Werror -I main main/controls.c main/swipe.c tests/test_controls.c -o /tmp/sticks3-page-test
 /tmp/sticks3-page-test
 cc -std=c11 -Wall -Wextra -Werror -I main main/hosts.c tests/test_hosts.c -o /tmp/sticks3-hosts-test

@@ -23,10 +23,10 @@ page_action_t page_buttons_poll(page_buttons_t *buttons, uint8_t raw, uint32_t n
             buttons->gesture = 0;
             buttons->pending_chord = PAGE_NONE;
             if (gesture == KEY_FRONT) {
-                return PAGE_NEXT;
+                return PAGE_PREV;
             }
             if (gesture == KEY_SIDE) {
-                return PAGE_PREV;
+                return PAGE_NEXT;
             }
             if (chord != PAGE_DEVICE_GESTURE) {
                 return chord;

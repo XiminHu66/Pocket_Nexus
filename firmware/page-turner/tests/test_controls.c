@@ -18,7 +18,7 @@ static void test_button_taps(void)
         assert(page_buttons_poll(&buttons, 0, now + 48) == PAGE_NONE);
         assert(page_buttons_poll(&buttons, 0, now + 72) == PAGE_NONE);
         assert(page_buttons_poll(&buttons, 0, now + 73) ==
-               (key == KEY_FRONT ? PAGE_NEXT : PAGE_PREV));
+               (key == KEY_FRONT ? PAGE_PREV : PAGE_NEXT));
         assert(page_buttons_poll(&buttons, 0, now + 78) == PAGE_NONE);
         now += 85;
     }
@@ -32,7 +32,7 @@ static void test_hold_and_clock_wrap(void)
     assert(page_buttons_poll(&buttons, KEY_SIDE, start + 25) == PAGE_NONE);
     assert(page_buttons_poll(&buttons, KEY_SIDE, start + 10000) == PAGE_NONE);
     assert(page_buttons_poll(&buttons, 0, start + 11000) == PAGE_NONE);
-    assert(page_buttons_poll(&buttons, 0, start + 11025) == PAGE_PREV);
+    assert(page_buttons_poll(&buttons, 0, start + 11025) == PAGE_NEXT);
     assert(page_buttons_poll(&buttons, 0, start + 11050) == PAGE_NONE);
 }
 
@@ -73,7 +73,7 @@ static void test_mode_chord(void)
     assert(page_buttons_poll(&buttons, KEY_SIDE, 1050) == PAGE_NONE);
     assert(page_buttons_poll(&buttons, KEY_SIDE, 1075) == PAGE_NONE);
     assert(page_buttons_poll(&buttons, 0, 1100) == PAGE_NONE);
-    assert(page_buttons_poll(&buttons, 0, 1125) == PAGE_PREV);
+    assert(page_buttons_poll(&buttons, 0, 1125) == PAGE_NEXT);
 }
 
 static void test_iphone_mode_shortcuts(void)
